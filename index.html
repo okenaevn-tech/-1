@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>TravelWorld — мини-портал</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; font-family: "Segoe UI", Arial, sans-serif; }
+header { background: url("https://kochevnik.kg/wp-content/uploads/2019/10/luxfon.com-7622-1024x576.jpg") center/cover; height: 150px; color:white; text-align:center; padding-top:50px; }
+header h1 { margin:0; font-size:32px; }
+header p { margin:5px; font-size:16px; }
+main { display:flex; height: calc(100vh - 150px); }
+nav { width:200px; background:#1e3c72; color:white; padding:10px; }
+nav a { display:block; color:white; text-decoration:none; padding:8px 0; }
+nav a:hover { text-decoration:underline; }
+iframe { flex:1; border:none; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>TravelWorld</h1>
+<p>Открой мир вместе с нами</p>
+</header>
+
+<main>
+<nav>
+    <a href="about.html" target="contentFrame">О нас</a>
+    <a href="services.html" target="contentFrame">Направления</a>
+    <a href="tours.html" target="contentFrame">Популярные туры</a>
+    <a href="prices.html" target="contentFrame">Цены</a>
+    <a href="booking.html" target="contentFrame">Бронирование</a>
+    <a href="contacts.html" target="contentFrame">Контакты</a>
+</nav>
+<iframe id="contentFrame" name="contentFrame" src="about.html" style="flex:1; border:none;"></iframe>
+<script>
+const iframe = document.getElementById('contentFrame');
+function resizeIframe() {
+    try {
+        iframe.style.height = iframe.contentWindow.document.body.scrollHeight + 'px';
+    } catch (e) {
+        iframe.style.Mineheight = '600px';
+    }
+}
+iframe.onload = resizeIframe;
+</script>
+</main>
+</body>
+</html>
